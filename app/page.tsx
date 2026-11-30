@@ -139,31 +139,34 @@ export default function Home() {
 
   return (
     <div className="flex items-center justify-center min-h-screen h-screen w-full bg-black overflow-hidden">
-      <main className="relative h-[95dvh] max-h-[950px] aspect-[9/19] bg-zinc-950 rounded-[40px] overflow-hidden border-[6px] border-zinc-900 shadow-2xl shrink-0 flex flex-col justify-between text-neutral-50">
+      <main className="relative h-[95dvh] max-h-[950px] aspect-[9/19] bg-zinc-950 rounded-[40px] overflow-hidden border-[6px] border-zinc-900 shadow-2xl shrink-0 text-neutral-50">
         {/* subtle warm glow backdrop */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-24 -z-0 mx-auto h-72 w-72 rounded-full bg-amber-500/20 blur-3xl"
         />
 
-        {/* 1. Top Bar */}
-        <TopBar onOpenMenu={() => setDrawerOpen(true)} />
+        {/* Bố cục dọc tổng thể bên trong khung điện thoại */}
+        <div className="relative z-10 flex flex-col justify-between h-full w-full px-4 py-5">
+          {/* 1. Top Bar */}
+          <TopBar onOpenMenu={() => setDrawerOpen(true)} />
 
-        {/* 2. Camera Preview */}
-        <section className="relative z-10 flex flex-1 min-h-0 w-full flex-col items-center justify-center px-4">
-          <CameraPreview ref={cameraPreviewRef} facingFront={facingFront} />
-          <p className="mt-4 text-balance text-center text-xs text-neutral-400">
-            Chụp hoặc tải lên vật thể cần dịch
-          </p>
-        </section>
+          {/* 2. Khung Camera Viewfinder ở giữa */}
+          <section className="flex flex-col items-center justify-center w-full my-auto">
+            <CameraPreview ref={cameraPreviewRef} facingFront={facingFront} />
+            <p className="mt-3 text-balance text-center text-xs text-neutral-400">
+              Chụp hoặc tải lên vật thể cần dịch
+            </p>
+          </section>
 
-        {/* 3. Bottom Bar */}
-        <BottomBar
-          onCapture={handleCapture}
-          onFlip={() => setFacingFront((v) => !v)}
-          onPickGallery={() => fileInputRef.current?.click()}
-          isCapturing={isCapturing}
-        />
+          {/* 3. Bottom Bar */}
+          <BottomBar
+            onCapture={handleCapture}
+            onFlip={() => setFacingFront((v) => !v)}
+            onPickGallery={() => fileInputRef.current?.click()}
+            isCapturing={isCapturing}
+          />
+        </div>
 
         <input
           ref={fileInputRef}

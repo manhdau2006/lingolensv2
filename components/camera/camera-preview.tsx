@@ -116,8 +116,8 @@ export const CameraPreview = forwardRef<CameraPreviewHandle, CameraPreviewProps>
     }, [facingFront])
 
     return (
-      <div className="relative aspect-square w-full">
-        <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-neutral-900 shadow-2xl shadow-black/60 ring-1 ring-white/10">
+      <div className="relative w-full aspect-square my-auto">
+        <div className="relative size-full aspect-square overflow-hidden rounded-3xl bg-neutral-900 shadow-2xl shadow-black/60 ring-1 ring-white/10">
           {/* Real Live Camera Video Feed */}
           <video
             ref={videoRef}
